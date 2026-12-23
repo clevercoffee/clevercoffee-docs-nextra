@@ -1,0 +1,16 @@
+# Security fixes for transitive dependencies whose parents still pin vulnerable
+# versions. Remove an entry once the parent package ships the fix itself.
+overrides:
+  "next>postcss": ^8.5.23
+  "katex": ^0.18.2
+  "@ts-morph/common>minimatch": ^11.0.8
+  # Held back on purpose: newer zod makes nextra-theme-docs 4.6.1 fail to render
+  # ("expected nonoptional ... at children"). This leaves GHSA-mrhx-c7xc-m3w5
+  # open, a denial of service in zod that here only validates build-time config.
+  "zod": 4.1.12
+
+# Install scripts stay disabled; the build works without them.
+allowBuilds:
+  "@parcel/watcher": false
+  "@swc/core": false
+  sharp: false
